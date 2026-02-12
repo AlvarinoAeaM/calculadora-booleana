@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Booleana y Mapa de Karnaugh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="title">
+                <i data-lucide="calculator"></i>
+                Calculadora Booleana y Mapa de Karnaugh
+            </h1>
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle">
+                    <i data-lucide="sun"></i>
+                </button>
+                <button class="help-btn" id="helpBtn">
+                    <i data-lucide="help-circle"></i>
+                    Ayuda
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Input Panel -->
+            <section class="input-section">
+                <div class="input-card">
+                    <h2 class="section-title">Expresión Lógica</h2>
+                    <p class="section-subtitle">Ingresa tu expresión usando los operadores soportados</p>
+                    
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="booleanExpression" 
+                            class="expression-input"
+                            placeholder="Ej: A*B + C' o (A+B)*(A'+C)"
+                            autocomplete="off"
+                        >
+                        <button class="calc-btn" id="calculateBtn">
+                            <i data-lucide="play"></i>
+                            Calcular
+                        </button>
+                    </div>
+                    
+                    <div class="error-message" id="errorMessage"></div>
+                    
+                    <!-- Examples -->
+                    <div class="examples-section">
+                        <h3>Ejemplos Predefinidos:</h3>
+                        <div class="examples-grid">
+                            <button class="example-btn" data-expression="A*B + C'">A·B + C'</button>
+                            <button class="example-btn" data-expression="(A+B)*(A'+C)">(A+B)·(A'+C)</button>
+                            <button class="example-btn" data-expression="A⊕B">A ⊕ B</button>
+                            <button class="example-btn" data-expression="A+(B*C)">A + (B·C)</button>
+                            <button class="example-btn" data-expression="(A+B+C)*(A'+B')">(A+B+C)·(A'+B')</button>
+                            <button class="example-btn" data-expression="A*B*C + A'*B*C'">A·B·C + A'·B'·C'</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Grid -->
+            <div class="results-grid">
+                <!-- Truth Table -->
+                <section class="truth-table-section">
+                    <div class="card">
+                        <h2 class="section-title">
+                            <i data-lucide="table"></i>
+                            Tabla de Verdad
+                        </h2>
+                        <div class="table-container" id="truthTableContainer">
+                            <p class="empty-state">Ingresa una expresión para generar la tabla de verdad</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Karnaugh Map -->
+                <section class="karnaugh-section">
+                    <div class="card">
+                        <h2 class="section-title">
+                            <i data-lucide="grid-3x3"></i>
+                            Mapa de Karnaugh
+                        </h2>
+                        <div class="karnaugh-container" id="karnaughContainer">
+                            <p class="empty-state">Ingresa una expresión para generar el mapa de Karnaugh</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Simplified Expression -->
+            <section class="simplification-section">
+                <div class="card">
+                    <h2 class="section-title">
+                        <i data-lucide="scissors"></i>
+                        Simplificación
+                    </h2>
+                    <div class="simplification-results" id="simplificationResults">
+                        <div class="result-group">
+                            <h3>Minterms</h3>
+                            <div class="result-content" id="mintermsResult">
+                                <p class="empty-state">Los mintérminos aparecerán aquí</p>
+                            </div>
+                        </div>
+                        
+                        <div class="result-group">
+                            <h3>Maxterms</h3>
+                            <div class="result-content" id="maxtermsResult">
+                                <p class="empty-state">Los maxtérminos aparecerán aquí</p>
+                            </div>
+                        </div>
+                        
+                        <div class="result-group">
+                            <h3>Expresión Simplificada</h3>
+                            <div class="simplified-expression" id="simplifiedExpression">
+                                <p class="empty-state">La expresión simplificada aparecerá aquí</p>
+                            </div>
+                            <button class="copy-btn" id="copySimplified">
+                                <i data-lucide="copy"></i>
+                                Copiar
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Help Modal -->
+    <div class="modal-overlay" id="helpModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Ayuda - Operadores Lógicos</h2>
+                <button class="close-btn" id="closeHelp">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="modal-content">
+                <div class="operators-grid">
+                    <div class="operator-card">
+                        <h3>Operadores Básicos</h3>
+                        <div class="operator-list">
+                            <div class="operator">
+                                <span class="symbol">·</span>
+                                <span class="name">AND (Y)</span>
+                                <span class="alternative">También: *</span>
+                            </div>
+                            <div class="operator">
+                                <span class="symbol">+</span>
+                                <span class="name">OR (O)</span>
+                                <span class="alternative">También: |</span>
+                            </div>
+                            <div class="operator">
+                                <span class="symbol">'</span>
+                                <span class="name">NOT (NO)</span>
+                                <span class="alternative">También: ~, ¬</span>
+                            </div>
+                            <div class="operator">
+                                <span class="symbol">⊕</span>
+                                <span class="name">XOR (O EXCLUSIVA)</span>
+                                <span class="alternative">También: ^, ⊻</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="operator-card">
+                        <h3>Ejemplos de Uso</h3>
+                        <div class="examples-list">
+                            <div class="example">
+                                <span class="expr">A·B + C'</span>
+                                <span class="desc">A AND B OR NOT C</span>
+                            </div>
+                            <div class="example">
+                                <span class="expr">(A+B)·(A'+C)</span>
+                                <span class="desc">(A OR B) AND (NOT A OR C)</span>
+                            </div>
+                            <div class="example">
+                                <span class="expr">A⊕B</span>
+                                <span class="desc">A XOR B</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="simplification-info">
+                    <h3>Simplificación con Mapas de Karnaugh</h3>
+                    <p>Los mapas de Karnaugh permiten simplificar expresiones booleanas agrupando unos adyacentes para reducir el número de términos. Cada grupo debe ser una potencia de dos (1, 2, 4, 8, etc.).</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Buttons -->
+    <div class="export-section">
+        <button class="export-btn" id="exportPDF">
+            <i data-lucide="file-text"></i>
+            Exportar a PDF
+        </button>
+        <button class="export-btn" id="exportImage">
+            <i data-lucide="image"></i>
+            Exportar Imagen
+        </button>
+    </div>
+
+    <script src="script_fixed.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>

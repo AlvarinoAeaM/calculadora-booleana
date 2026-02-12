@@ -1,0 +1,33 @@
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Archivos de solución de errores temporales
+SOLUCION_ERRORES.md
+aplicar_solucion.bat
+*_fixed.js
+*_fixed.html
+*_fixed.css
+
+# Backups
+*.bak
+*.backup
+
+# Node modules si agregas build tools después
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build outputs
+dist/
+build/
